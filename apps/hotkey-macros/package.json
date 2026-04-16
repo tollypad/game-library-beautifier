@@ -1,0 +1,17 @@
+{
+  "name": "@top10/hotkey-macros",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "dev": "echo 'hotkey-macros dev runtime not wired yet'",
+    "lint": "echo 'hotkey-macros lint not configured yet'",
+    "test": "echo 'hotkey-macros tests not configured yet'",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@top10/shared-types": "workspace:*"
+  }
+}

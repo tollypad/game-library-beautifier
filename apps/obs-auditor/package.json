@@ -1,0 +1,17 @@
+{
+  "name": "@top10/obs-auditor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "dev": "echo 'obs-auditor dev runtime not wired yet'",
+    "lint": "echo 'obs-auditor lint not configured yet'",
+    "test": "echo 'obs-auditor tests not configured yet'",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@top10/shared-types": "workspace:*"
+  }
+}

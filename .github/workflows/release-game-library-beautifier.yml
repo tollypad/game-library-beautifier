@@ -1,0 +1,67 @@
+name: Release Game Library Beautifier
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - game-library-beautifier-v*
+
+jobs:
+  build-desktop:
+    name: Build desktop artifact (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            platform: macos
+          - os: ubuntu-latest
+            platform: linux
+          - os: windows-latest
+            platform: windows
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.7.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate package
+        run: pnpm --filter @top10/game-library-beautifier test && pnpm --filter @top10/game-library-beautifier typecheck
+
+      - name: Build release artifacts
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: pnpm --filter @top10/game-library-beautifier dist
+
+      - name: Upload platform artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-library-beautifier-${{ matrix.platform }}
+          path: |
+            apps/game-library-beautifier/release/**/*.dmg
+            apps/game-library-beautifier/release/**/*.zip
+            apps/game-library-beautifier/release/**/*.AppImage
+            apps/game-library-beautifier/release/**/*.tar.gz
+            apps/game-library-beautifier/release/**/*.exe
+            apps/game-library-beautifier/release/**/*.blockmap
+            apps/game-library-beautifier/release/**/latest*.yml
+            apps/game-library-beautifier/release/SHA256SUMS.txt
+          if-no-files-found: error

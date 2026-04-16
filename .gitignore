@@ -1,0 +1,16 @@
+node_modules
+.pnpm-store
+.turbo
+dist
+build
+coverage
+.DS_Store
+*.tsbuildinfo
+.env
+.env.*
+*.log
+apps/game-library-beautifier/release
+apps/game-library-beautifier/resources/icon.icns
+apps/game-library-beautifier/resources/icon.ico
+apps/game-library-beautifier/resources/icon.png
+apps/game-library-beautifier/resources/icons

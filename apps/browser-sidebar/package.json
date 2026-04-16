@@ -1,0 +1,17 @@
+{
+  "name": "@top10/browser-sidebar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "dev": "echo 'browser-sidebar dev runtime not wired yet'",
+    "lint": "echo 'browser-sidebar lint not configured yet'",
+    "test": "echo 'browser-sidebar tests not configured yet'",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@top10/shared-types": "workspace:*"
+  }
+}

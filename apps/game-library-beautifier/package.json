@@ -1,0 +1,79 @@
+{
+  "name": "@top10/game-library-beautifier",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first desktop app for reviewing and safely applying Steam artwork replacements.",
+  "author": "top10",
+  "type": "module",
+  "main": "dist/main/electronApp.js",
+  "scripts": {
+    "build": "tsup --config tsup.config.ts",
+    "build:icons": "node scripts/generateDesktopIcons.mjs",
+    "dev": "cross-env NODE_OPTIONS=--import=tsx electron src/main/electronApp.ts",
+    "lint": "echo 'game-library-beautifier lint not configured yet'",
+    "pack": "pnpm run build:icons && pnpm run build && electron-builder --dir --publish never && pnpm run release:checksums",
+    "dist": "pnpm run build:icons && pnpm run build && electron-builder --publish never && pnpm run release:checksums",
+    "dist:mac": "pnpm run build:icons && pnpm run build && electron-builder --mac --publish never && pnpm run release:checksums",
+    "dist:linux": "pnpm run build:icons && pnpm run build && electron-builder --linux --publish never && pnpm run release:checksums",
+    "dist:win": "pnpm run build:icons && pnpm run build && electron-builder --win --publish never && pnpm run release:checksums",
+    "release:checksums": "node scripts/writeReleaseChecksums.mjs",
+    "scan:steam": "tsx src/cli/scanSteamLibraries.ts",
+    "workflow:steam-artwork": "tsx src/cli/runSteamArtworkWorkflow.ts",
+    "test": "vitest run --config vitest.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf dist release"
+  },
+  "build": {
+    "appId": "com.top10.gamelibrarybeautifier",
+    "productName": "Game Library Beautifier",
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "mac": {
+      "icon": "icon.icns",
+      "category": "public.app-category.entertainment",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "icon": "icons",
+      "category": "Utility",
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ]
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "@top10/shared-analytics": "workspace:*",
+    "@top10/shared-marketing": "workspace:*",
+    "@top10/shared-shell": "workspace:*",
+    "@top10/shared-storage": "workspace:*",
+    "@top10/shared-types": "workspace:*",
+    "@top10/shared-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "electron": "^41.2.1",
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.34.2",
+    "tsup": "^8.5.0"
+  }
+}
